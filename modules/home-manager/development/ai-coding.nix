@@ -91,6 +91,8 @@ in
         model = "opus";
         env = {
           CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS = "1";
+          # Classic renderer: output lands in tmux/Ghostty scrollback, so their scroll and search work
+          CLAUDE_CODE_DISABLE_ALTERNATE_SCREEN = "1";
         };
         preferences = {
           tmuxSplitPanes = true;

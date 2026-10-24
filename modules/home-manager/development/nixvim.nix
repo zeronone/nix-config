@@ -641,6 +641,21 @@ in
     # Core
     editorconfig.enable = true;
     clipboard.register = "unnamedplus";
+    # Over ssh, yank to the local clipboard via OSC 52 (else wl-copy would target the remote).
+    # Paste from nvim's own register: OSC 52 reads make Ghostty prompt; cmd+v pastes the local clipboard.
+    extraConfigLuaPre = ''
+      if vim.env.SSH_TTY then
+        local osc52 = require("vim.ui.clipboard.osc52")
+        local function paste()
+          return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") }
+        end
+        vim.g.clipboard = {
+          name = "OSC 52",
+          copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+          paste = { ["+"] = paste, ["*"] = paste },
+        }
+      end
+    '';
 
     # theme
     colorschemes.monokai-pro = {

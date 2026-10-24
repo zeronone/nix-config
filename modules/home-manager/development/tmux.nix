@@ -56,6 +56,9 @@ in
       bind -T copy-mode-vi WheelUpPane select-pane \; send-keys -X -N 2 scroll-up
       bind -T copy-mode-vi WheelDownPane select-pane \; send-keys -X -N 2 scroll-down
 
+      # prefix + / : search the pane history (Ghostty's search only sees the visible screen)
+      bind / copy-mode \; send-keys ?
+
       set -g focus-events on
 
       # Start windows index at 1
