@@ -8,6 +8,7 @@
     myDarwinModules.spotlight-off
     myDarwinModules.desktop-ui
     myDarwinModules.brightness-sync
+    myDarwinModules.u13zt-display
   ];
 
   networking.knownNetworkServices = [

@@ -14,6 +14,7 @@
     myDarwinModules.local-llm
     myDarwinModules.fonts
     myDarwinModules.brightness-sync
+    myDarwinModules.u13zt-display
   ];
 
   networking.knownNetworkServices = [
