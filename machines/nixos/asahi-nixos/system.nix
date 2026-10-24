@@ -64,8 +64,6 @@
   # Use the fairydust branch: the asahi-x.y.z release that nixos-apple-silicon
   # ships, plus the DP alt mode hacks that make the left-front USB-C port a
   # DisplayPort output on the 14/16" MacBook Pro (see t600x-j314-j316.dtsi).
-  # The old 0001-add-m1-pro-max-ultra-support.patch is no longer needed: t600x
-  # atcphy nodes fall back to "apple,t8103-atcphy", and M1 Pro has no dptx-phy.
   # Keep version in sync with the branch's Makefile, and the Asahi config in
   # sync with nixos-apple-silicon's packages/linux-asahi/default.nix.
   boot.kernelPackages = lib.mkForce (

@@ -43,7 +43,7 @@
 
         (defalias
           ;; Define lmet's standalone behavior: 
-          ;; Hold = lctl, Tap = muhenkan (as per your original config)
+          ;; Hold = lctl, Tap = muhenkan
           lmet_alone (tap-hold-press $tt $ht muhenkan lctl)
           ;; The alias for the chorded result
           combined_super lmet

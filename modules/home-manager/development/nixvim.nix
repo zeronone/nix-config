@@ -976,7 +976,7 @@ in
           ui_select = true;
           sources = {
             explorer = {
-              # Show dotfiles and gitignored (like neo-tree was configured)
+              # Show dotfiles and gitignored files
               hidden = true;
               ignored = true;
             };

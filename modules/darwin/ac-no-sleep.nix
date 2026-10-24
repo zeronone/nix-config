@@ -21,7 +21,7 @@ in
     /usr/bin/pmset -b sleep 15
 
     # Screen lock (System Settings > Lock Screen > "Require password after screen saver begins or
-    # display is turned off"). The old `defaults` keys are ignored by current macOS and setting it
+    # display is turned off"). macOS ignores the `defaults` keys for it, and setting it
     # needs the user's password, so only prompt when it has drifted.
     if ! sudo -u ${user} /usr/sbin/sysadminctl -screenLock status 2>&1 | grep -q "screenLock delay is ${toString screenLockDelay} seconds"; then
       if [ -t 0 ]; then

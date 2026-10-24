@@ -38,7 +38,7 @@ in
       # 127.0.0.1, not localhost: the container port is published on IPv4 only
       IMMICH_MACHINE_LEARNING_URL = lib.mkForce "http://127.0.0.1:${toString mlPort}";
     };
-    # Replaced by the OpenVINO container below
+    # ML runs in the OpenVINO container below
     machine-learning.enable = false;
     # `settings = null` (default): admin settings live in the DB, editable in the web UI
   };
