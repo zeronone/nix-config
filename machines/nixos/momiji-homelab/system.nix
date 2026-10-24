@@ -2,7 +2,7 @@
 # for console/BIOS access.
 #   - 256G KIOXIA NVMe : NixOS                          -> ./disko.nix
 #   - 128G Phison NVMe : UGOS (unused; BIOS Boot Override)
-#   - 2x 4T HDD RAID1  : data incl. Immich library      -> ./storage.nix
+#   - 4x 4T HDD        : ZFS RAIDZ1, Immich library     -> ./storage.nix
 {
   pkgs,
   flake-inputs,
@@ -108,8 +108,6 @@ in
   zramSwap.enable = true;
 
   environment.systemPackages = with pkgs; [
-    mdadm
-    lvm2
     pciutils
     usbutils
     btop
