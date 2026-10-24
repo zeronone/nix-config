@@ -279,7 +279,6 @@ binds {
     Mod+9 { focus-workspace 9; }
 
     // --- WORKSPACE NAVIGATION (Hyper + Alt + Arrows) ---
-    // Matches Mac's cmd+alt+(left|right) with InstantSpaceSwitcher
     // Mod+Left  { focus-workspace-up; }
     // Mod+Right { focus-workspace-down; }
 
