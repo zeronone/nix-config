@@ -4,7 +4,7 @@
 let
   source = "DELL U3225QE";
   target = "JAPANNEXT.MNT";
-  offset = 20;
+  offset = 30;
   interval = 15;
 in
 {
