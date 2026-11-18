@@ -13,18 +13,14 @@ in
       # to make zellij work
       macos-option-as-alt = true;
       mouse-scroll-multiplier = 1.0;
+      # Selecting copies to the system clipboard
+      copy-on-select = "clipboard";
 
-      # Inside tmux (alternate screen + mouse on) the wheel goes to tmux;
-      # this scrollback is only used outside tmux. Bytes, default 10 MB.
-      scrollback-limit = 10000000;
-
-      # This breaks paperwm.spoon
-      # macos-titlebar-style = "hidden";
       gtk-titlebar = false;
       font-family = "Iosevka Term";
 
       keybind = [
-        # Disable full-screen (conflicts with PaperWM)
+        # cmd+enter goes to the program instead of toggling fullscreen
         "super+enter=unbind"
         # Both mac and linux
         "performable:ctrl+c=copy_to_clipboard"

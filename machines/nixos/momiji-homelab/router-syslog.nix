@@ -13,18 +13,15 @@ let
     module(load="imudp")
     module(load="omjournal")
     input(type="imudp" port="514" ruleset="router")
-    # The router sends no syslog header, so rsyslog takes the first word ("LAN1:", "PP[01]",
-    # "Login") as the tag; glue it back on
+    # The router sends no syslog header, so rsyslog would take the first word ("LAN1:", "PP[01]",
+    # "Login") as the tag: use the raw line. (omjournal drops `$!` variables: MESSAGE ends up empty.)
     template(name="journal" type="list") {
-      property(name="$!msg" outname="MESSAGE")
+      property(name="rawmsg-after-pri" outname="MESSAGE")
       property(name="syslogseverity" outname="PRIORITY")
       constant(value="rtx1300" outname="SYSLOG_IDENTIFIER")
     }
     ruleset(name="router") {
-      if $fromhost-ip == "${lan.gateway}" then {
-        set $!msg = $syslogtag & $msg;
-        action(type="omjournal" template="journal")
-      }
+      if $fromhost-ip == "${lan.gateway}" then action(type="omjournal" template="journal")
     }
   '';
 in

@@ -4,7 +4,7 @@ Yamaha RTX1300 router. Configs are pasted on the console, not imported: a bad li
 
 | File | Use |
 |---|---|
-| `config1.txt` | Full config: v6plus static IPv4, AdGuard DNS, filters, NTP, syslog. Template: `just render routers/rtx1300/config1.txt` writes it to `dist/` |
+| `config1.txt` | Full config: v6plus static IPv4, Cloudflare/Quad9 DNS, filters, NTP, syslog. Template: `just render routers/rtx1300/config1.txt` writes it to `dist/` |
 | `config0.txt` | Fallback: plain v6plus MAP-E, ISP DNS, only the IPv6 inbound filter. No secrets, paste as is |
 | `secrets.yaml` | Values for `config1.txt`: `just edit-secrets routers/rtx1300` |
 

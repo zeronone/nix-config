@@ -1,5 +1,5 @@
-# AdGuard Home: network-wide DNS ad blocking for the LAN and the tailnet.
-#   DNS  :53    point the router's DHCP DNS (LAN) and the tailnet's global nameserver at this box
+# AdGuard Home: DNS ad blocking for clients pointed at it (the router forwards to public resolvers).
+#   DNS  :53
 #   UI   :3000  login arif / adguard-password (sops; also used by the Homepage widget)
 # UI changes persist (mutableSettings); the settings below are re-applied on every start.
 {

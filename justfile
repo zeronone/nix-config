@@ -19,7 +19,7 @@ update-bleeding-edge:
 # Build and apply configuration based on the host
 switch: update-bleeding-edge
     @if [ "$(uname)" = "Darwin" ]; then \
-        sudo -v; sudo darwin-rebuild switch --flake . |& nom; \
+        sudo -v; sudo darwin-rebuild switch --flake . ; \
     elif [ -f /etc/NIXOS ]; then \
         sudo -v; nixos-rebuild --sudo switch --flake . --impure |& nom; \
         if command -v niri >/dev/null; then niri validate -c ./config/niri/config.kdl; fi; \
