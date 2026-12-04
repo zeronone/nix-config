@@ -19,8 +19,9 @@ let
     runtimeInputs = [
       pkgs.jq
     ]
-    ++ lib.optional pkgs.stdenv.isLinux pkgs.procps;
+    ++ lib.optional pkgs.stdenv.hostPlatform.isLinux pkgs.procps;
     text = ''
+      export message
       message=$(jq -r '.message // "Finished"')
 
       # Hooks have no controlling terminal: use the tty of the nearest ancestor (claude)
@@ -50,7 +51,7 @@ let
 
       printf '\a' >"$tty"
     ''
-    + lib.optionalString pkgs.stdenv.isDarwin ''
+    + lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
       # Inside tmux, write to the client's terminal: tmux drops escape sequences from hidden panes
       title=Claude
       target=$tty
@@ -69,6 +70,7 @@ in
   home.packages = [
     pkgs-unstable.antigravity-ide
     llm-agents.antigravity-cli
+    llm-agents.gemini-cli
   ];
   programs.mcp = {
     enable = true;

@@ -40,6 +40,10 @@
     kdePackages.dolphin
   ];
 
+  # Clamshell mode startup script in config.kdl reads the lid switch from
+  # /dev/input/event0, which is owned by the "input" group.
+  users.users.${username}.extraGroups = [ "input" ];
+
   xdg.autostart.enable = true;
 
   home-manager.users.${username} =

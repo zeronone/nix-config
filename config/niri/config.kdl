@@ -163,6 +163,23 @@ spawn-at-startup "swaybg" "-i" "/home/arif/wallpaper.png" "-m" "fill"
 // Start muted
 spawn-sh-at-startup "noctalia msg volume-mute"
 
+// Clamshell mode: turn off the internal display when the lid is closed (e.g. behind a
+// KVM with an external monitor), and turn it back on when the lid is opened.
+// Pairs with ac-no-sleep.nix which tells logind not to suspend on lid close.
+//
+// The switch-events block fires on lid open/close transitions. The spawn-sh-at-startup
+// below covers the case where niri starts with the lid already closed (e.g. reboot in
+// clamshell mode). Requires the user to be in the "input" group.
+spawn-sh-at-startup "sleep 1 && python3 -c \"import struct,fcntl,os; fd=os.open('/dev/input/event0',os.O_RDONLY); buf=bytearray(1); fcntl.ioctl(fd,2<<30|1<<16|ord('E')<<8|0x1b,buf); os.close(fd); exit(0 if buf[0]&1 else 1)\" && niri msg output eDP-1 off"
+switch-events {
+    lid-close {
+        spawn "niri" "msg" "output" "eDP-1" "off"
+    }
+    lid-open {
+        spawn "niri" "msg" "output" "eDP-1" "on"
+    }
+}
+
 // To run a shell command (with variables, pipes, etc.), use spawn-sh-at-startup:
 // spawn-sh-at-startup "~/source/qs/MyAwesomeShell"
 

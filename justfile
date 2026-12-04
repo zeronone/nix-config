@@ -21,10 +21,10 @@ switch: update-bleeding-edge
     @if [ "$(uname)" = "Darwin" ]; then \
         sudo -v; sudo darwin-rebuild switch --flake . ; \
     elif [ -f /etc/NIXOS ]; then \
-        sudo -v; nixos-rebuild --sudo switch --flake . --impure |& nom; \
+        sudo -v; nixos-rebuild --sudo switch --flake . ; \
         if command -v niri >/dev/null; then niri validate -c ./config/niri/config.kdl; fi; \
     else \
-        home-manager switch --flake ".#$(hostname)" |& nom; \
+        home-manager switch --flake ".#$(hostname)" ; \
     fi
 
 # Build and apply on next boot
@@ -32,26 +32,26 @@ boot: update-bleeding-edge
     @if [ "$(uname)" = "Darwin" ]; then \
         echo "Not supported"; \
     elif [ -f /etc/NIXOS ]; then \
-        sudo -v; nixos-rebuild --sudo boot --flake . --impure |& nom; \
+        sudo -v; nixos-rebuild --sudo boot --flake . ; \
     else \
         echo "Not supported"; \
     fi
 
 check: update-bleeding-edge
     @if [ "$(uname)" = "Darwin" ]; then \
-        sudo -v; sudo darwin-rebuild check --flake . |& nom; \
+        sudo -v; sudo darwin-rebuild check --flake . ; \
     elif [ -f /etc/NIXOS ]; then \
         if command -v niri >/dev/null; then niri validate -c ./config/niri/config.kdl || exit 1; fi; \
-        nixos-rebuild dry-run --flake . --impure |& nom; \
+        nixos-rebuild dry-run --flake . ; \
     else \
         echo "TODO"; \
     fi
 
 fmt:
-    nix fmt |& nom 
+    nix fmt 
 
 lint:
-    nix flake check --all-systems |& nom
+    nix flake check --all-systems 
 
 # Clean up old generations to free up disk space
 gc: clean-boot
