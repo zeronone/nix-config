@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 let
@@ -32,6 +33,9 @@ in
 {
   programs.tmux = {
     enable = true;
+    # tmux 3.7+ adds pane-side synchronized output (DECSET/DECRQM 2026) so TUIs like agy
+    # don't flicker in Ghostty; 3.7b+ fixes redrawing at the end of a synchronized update.
+    package = pkgs-unstable.tmux;
     tmuxp.enable = true;
 
     plugins = with pkgs.tmuxPlugins; [
@@ -55,6 +59,14 @@ in
       # Make scrolling speed in tmux copy-mode slightly more natural
       bind -T copy-mode-vi WheelUpPane select-pane \; send-keys -X -N 2 scroll-up
       bind -T copy-mode-vi WheelDownPane select-pane \; send-keys -X -N 2 scroll-down
+
+      # Don't jump back to bottom after mouse selection when scrolled up in copy-mode;
+      # keep the selection highlighted and stay in place (exit normally when already at bottom).
+      bind -T root MouseDrag1Pane if-shell -F "#{||:#{pane_in_mode},#{mouse_any_flag}}" { send-keys -M } { copy-mode -eM }
+      bind -T copy-mode-vi MouseDown1Pane select-pane \; send-keys -X clear-selection
+      bind -T copy-mode-vi MouseDragEnd1Pane if-shell -F "#{scroll_position}" { send-keys -X copy-pipe-no-clear } { send-keys -X copy-pipe-and-cancel }
+      bind -T copy-mode-vi DoubleClick1Pane select-pane \; send-keys -X select-word \; if-shell -F "#{scroll_position}" { send-keys -X copy-pipe-no-clear } { run-shell -d 0.3 ; send-keys -X copy-pipe-and-cancel }
+      bind -T copy-mode-vi TripleClick1Pane select-pane \; send-keys -X select-line \; if-shell -F "#{scroll_position}" { send-keys -X copy-pipe-no-clear } { run-shell -d 0.3 ; send-keys -X copy-pipe-and-cancel }
 
       # prefix + / : search the pane history (Ghostty's search only sees the visible screen)
       bind / copy-mode \; send-keys ?

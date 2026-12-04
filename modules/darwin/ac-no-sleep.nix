@@ -11,7 +11,7 @@
 let
   request = "/tmp/ac-no-sleep.sleepnow";
   user = config.system.primaryUser;
-  # Lock this many seconds after the display turns off (Apple menu > Sleep only turns it off here)
+  # Lock within this many seconds after the display turns off (Apple menu > Sleep only turns it off here)
   screenLockDelay = 5;
 in
 {
@@ -23,13 +23,29 @@ in
     # Screen lock (System Settings > Lock Screen > "Require password after screen saver begins or
     # display is turned off"). macOS ignores the `defaults` keys for it, and setting it
     # needs the user's password, so only prompt when it has drifted.
-    if ! sudo -u ${user} /usr/sbin/sysadminctl -screenLock status 2>&1 | grep -q "screenLock delay is ${toString screenLockDelay} seconds"; then
+    # Accept `immediate` or any delay <= screenLockDelay: iPhone Mirroring with automatic
+    # authentication locks the grace period to `immediate` in AppleSEPKeyStore (error -14 if raised).
+    screen_lock_status=$(sudo -u ${user} /usr/sbin/sysadminctl -screenLock status 2>&1 || true)
+    screen_lock_ok=0
+    case "$screen_lock_status" in
+      *"screenLock delay is immediate"*)
+        screen_lock_ok=1
+        ;;
+      *"screenLock delay is "*" seconds"*)
+        delay=''${screen_lock_status##*screenLock delay is }
+        delay=''${delay%% seconds*}
+        if [ "$delay" -ge 0 ] 2>/dev/null && [ "$delay" -le ${toString screenLockDelay} ] 2>/dev/null; then
+          screen_lock_ok=1
+        fi
+        ;;
+    esac
+    if [ "$screen_lock_ok" -eq 0 ]; then
       if [ -t 0 ]; then
-        echo "screen lock is not ${toString screenLockDelay}s; enter the login password of ${user} to fix it:"
+        echo "screen lock is off or > ${toString screenLockDelay}s; enter the login password of ${user} to fix it:"
         sudo -u ${user} /usr/sbin/sysadminctl -screenLock ${toString screenLockDelay} -password - \
           || echo "warning: failed to set screen lock" >&2
       else
-        echo "warning: screen lock is not ${toString screenLockDelay}s; rerun the switch from a terminal to fix it" >&2
+        echo "warning: screen lock is off or > ${toString screenLockDelay}s; rerun the switch from a terminal to fix it" >&2
       fi
     fi
   '';
