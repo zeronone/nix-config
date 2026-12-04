@@ -18,7 +18,6 @@ in
 {
   services.home-assistant = {
     enable = true;
-    openFirewall = true;
     extraComponents = [
       # Onboarding
       "met"
@@ -56,6 +55,8 @@ in
 
   # Port stays closed in the firewall; HA on this host is its only client
   services.matter-server.enable = true;
+
+  networking.firewall.allowedTCPPorts = [ port ];
 
   tailscaleNodes.home-assistant = port;
 }

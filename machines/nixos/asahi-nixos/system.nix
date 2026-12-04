@@ -42,21 +42,11 @@
     ];
   };
 
-  nixpkgs.overlays = [
-    (final: prev: {
-      libva-v4l2_request-sofus13 =
-        final.callPackage
-          "${flake-inputs.nixos-apple-silicon}/apple-silicon-support/packages/libva-v4l2_request-sofus13"
-          { };
-      avd-fw = prev.runCommand "avd-fw" { } "mkdir -p $out/lib/firmware";
-    })
-  ];
-
   hardware.asahi = {
     enable = true;
-    peripheralFirmwareDirectory = flake-inputs.asahi-firmware;
     avd = {
       enable = true;
+      codecs = [ "all" ];
       vaapi-support = true;
     };
   };
@@ -70,15 +60,16 @@
     pkgs.linuxPackagesFor (
       pkgs.buildLinux {
         inherit (pkgs) stdenv lib;
-        version = "7.1.13";
-        modDirVersion = "7.1.13";
+        version = "7.3.7";
+        modDirVersion = "7.3.7";
+        extraMeta.branch = "7.3";
         pname = "linux-fairydust";
 
         src = pkgs.fetchFromGitHub {
           owner = "AsahiLinux";
           repo = "linux";
-          rev = "ce9f2eba72c061a50b2d790450e90af3439d8c24"; # fairydust, 2026-09-08
-          hash = "sha256-W3yMSUe6xa+M/X0k86kbCS4g3d7jJmO3WV9L/5rQRhI=";
+          rev = "c65ee4510bec70e3f0662de7f3675b36e4d0f9dd"; # fairydust, 2026-12-02
+          hash = "sha256-VF+rFePHts2Jejhh+Hnmp+b82ylX8jfjZMVYTneUT48=";
         };
 
         kernelPatches = [
@@ -97,6 +88,8 @@
               APPLE_PMGR_PWRSTATE = yes;
               # Prevents bluetooth stuttering (defaults to 'n')
               BT_BRCMEXT = yes;
+              # Synced from nixos-apple-silicon (https://github.com/NixOS/nixpkgs/pull/585528)
+              DRM_TYR = no;
               # DP Alt Mode support
               DRM_APPLE = module;
               PHY_APPLE_ATC = module;
@@ -124,10 +117,8 @@
     };
   };
 
-  # Sound (https://github.com/nix-community/nixos-apple-silicon/issues/352)
+  # Sound
   hardware.asahi.setupAsahiSound = true;
-  services.pipewire.configPackages = lib.mkForce [ ];
-  services.pipewire.wireplumber.configPackages = lib.mkForce [ ];
   # Fix Bluetooth audio disconnections on Apple Silicon / Asahi Linux:
   # 1. Disable HFP/HSP headset profiles ("bluez5.roles") so apps (like Chromium input)
   #    requesting mic access don't trigger a profile switch. Switching between A2DP
@@ -159,7 +150,6 @@
       ];
     };
   };
-  environment.systemPackages = [ pkgs.asahi-audio ];
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;

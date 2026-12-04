@@ -54,14 +54,8 @@ cachix authtoken XXXX   # https://app.cachix.org/cache/zeronone/settings/authtok
 
 ## Asahi firmware
 
-Apple Silicon needs non-distributable firmware, kept in the private `asahi-firmware` repo (flake input). On the Asahi machine, after a macOS update:
+Apple Silicon peripheral firmware is loaded at boot time from `/boot/vendorfw/firmware.cpio` on the ESP (`hardware.asahi.peripheralFirmwareDirectory = null`, the default). After a macOS update:
 
 1. Boot into macOS and run `curl -sL https://alx.sh | sh` in Terminal.
-1. Select option `v` (**Rebuild vendor firmware package**) to export the new firmware to `/boot`.
-1. Boot back into NixOS and run:
-
-```sh
-./scripts/push-asahi-firmware.sh --dir m1pro
-nix flake update asahi-firmware
-just switch
-```
+1. Select option `v` (**Rebuild vendor firmware package**) to write the updated `vendorfw/firmware.cpio` to the ESP.
+1. Reboot back into NixOS (no rebuild needed).

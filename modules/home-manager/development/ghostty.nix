@@ -6,7 +6,7 @@ in
 {
   programs.ghostty = {
     enable = true;
-    package = if pkgs.system == "aarch64-darwin" then null else pkgs.ghostty;
+    package = if pkgs.stdenv.hostPlatform.system == "aarch64-darwin" then null else pkgs.ghostty;
     enableZshIntegration = true;
     settings = {
       theme = "Monokai Pro Light Sun";

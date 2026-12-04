@@ -10,8 +10,6 @@ if [[ "$OSTYPE" == "darwin"* ]]; then
     echo "Give accessbility permissions for Karabiner and other apps"
 elif [[ -f /etc/NIXOS ]]; then
     echo "Bootstrapping NixOS..."
-    echo "Note: Ensure firmware is pushed to private repo first (see scripts/push-asahi-firmware.sh)"
-    echo "      Then run: nix flake lock --update-input asahi-firmware"
     nixos-install --flake .
 else
     echo "Bootstrapping home-manager..."

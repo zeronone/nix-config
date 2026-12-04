@@ -33,7 +33,7 @@ let
   homepagePort = config.services.homepage-dashboard.listenPort;
   cockpitPort = config.services.cockpit.port;
   scrutinyPort = config.services.scrutiny.settings.web.listen.port;
-  adguardPort = config.services.adguardhome.port;
+  adguardPort = lib.last (lib.splitString ":" config.services.adguardhome.settings.http.address);
   zfsStatusPort = 8083;
 
   tailscale = lib.getExe config.services.tailscale.package;
@@ -46,7 +46,7 @@ in
     plugins = with pkgs; [
       cockpit-files
       cockpit-podman
-      # cockpit-zfs: fails to build in nixos-26.05 (tailwind/postcss)
+      cockpit-zfs
     ];
     settings.WebService = {
       LoginTo = false;

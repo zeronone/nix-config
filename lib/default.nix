@@ -205,7 +205,7 @@ let
           nixpkgs = {
             config.allowUnfree = true;
             overlays = [
-              # TODO: Revert to `inputs.dolphin-overlay.overlays.default` once upstream dolphin-overlay supports Plasma 6/NixOS 26.05
+              # Wrap Dolphin so KDE file associations / MIME menus work outside a full Plasma session
               (final: prev: {
                 kdePackages = prev.kdePackages.overrideScope (
                   kfinal: kprev: {

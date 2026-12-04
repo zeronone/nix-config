@@ -101,7 +101,7 @@ in
       # Update Wayland display and terminal program environment variables when attaching to tmux
       set -g update-environment "WAYLAND_DISPLAY XDG_RUNTIME_DIR TERM_PROGRAM TERM_PROGRAM_VERSION"
     ''
-    + lib.optionalString pkgs.stdenv.isDarwin ''
+    + lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
 
       set-hook -g alert-bell 'run-shell -b "${lib.getExe ssh-bell-notify} #{window_id}"'
     '';

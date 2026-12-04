@@ -3,7 +3,7 @@
 
   inputs = {
     # Nixpkgs
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # Pinned separately: Immich DB migrations are one-way, so bump this deliberately
     # (`nix flake update nixpkgs-immich`), never as a side effect of a bulk update.
@@ -23,13 +23,13 @@
 
     # Home manager
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Nix Darwin (for MacOS machines)
     nix-darwin = {
-      url = "github:nix-darwin/nix-darwin/nix-darwin-26.05";
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -45,12 +45,6 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    # Private repo for Apple Silicon firmware (non-distributable)
-    asahi-firmware = {
-      url = "git+ssh://git@github.com/zeronone/asahi-firmware.git?dir=m1pro";
-      flake = false;
-    };
-
     # treefmt
     treefmt-nix = {
       url = "github:numtide/treefmt-nix";
@@ -60,11 +54,7 @@
     # vscode
     nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
 
-    # niri+noctalia
-    niri = {
-      url = "github:sodiboo/niri-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # noctalia desktop shell
     noctalia = {
       url = "github:noctalia-dev/noctalia-shell";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
@@ -80,8 +70,6 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
       url = "github:crisidev/bacon-ls";
     };
-
-    dolphin-overlay.url = "github:rumboon/dolphin-overlay";
 
     # latest stable release
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";

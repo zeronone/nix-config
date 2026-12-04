@@ -16,8 +16,9 @@ let
   };
 
   # nixpkgs' native ML build is CPU-only; the OpenVINO image uses the Intel iGPU.
-  # The tag follows the server version so they can't drift.
-  mlImage = "ghcr.io/immich-app/immich-machine-learning:v${config.services.immich.package.version}-openvino";
+  # Upstream never published v3.4.2-openvino (`release-openvino` points to v3.4.1-openvino);
+  # revert to `v${config.services.immich.package.version}-openvino` on the next Immich bump.
+  mlImage = "ghcr.io/immich-app/immich-machine-learning:v3.4.1-openvino";
   mlPort = 3003;
 in
 {

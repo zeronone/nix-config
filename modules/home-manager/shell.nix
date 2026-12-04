@@ -143,10 +143,14 @@ in
   programs.fzf = {
     enable = true;
     defaultCommand = "fd -t f";
-    changeDirWidgetCommand = "fd -t d";
-    fileWidgetCommand = "fd -t f -X ${sortFilesCmd}";
-    fileWidgetOptions = binds ++ [ "--preview='${lib.getExe pkgs.fzf-preview} {}'" ];
-    changeDirWidgetOptions = binds ++ [ "--preview='${lib.getExe pkgs.eza} -T {}'" ];
+    changeDirWidget = {
+      command = "fd -t d";
+      options = binds ++ [ "--preview='${lib.getExe pkgs.eza} -T {}'" ];
+    };
+    fileWidget = {
+      command = "fd -t f -X ${sortFilesCmd}";
+      options = binds ++ [ "--preview='${lib.getExe pkgs.fzf-preview} {}'" ];
+    };
     # conflicts with zsh-vi-mode
     # Enabled explicitly in programs.zsh.initExtra
     # enableZshIntegration = true;

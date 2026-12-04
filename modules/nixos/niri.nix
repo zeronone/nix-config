@@ -1,19 +1,32 @@
 {
-  flake-inputs,
   pkgs,
   username,
   ...
 }:
 {
   imports = [
-    flake-inputs.niri.nixosModules.niri
-    # Although already installed by niri-flake
-    # Added here for completion
     ./xdg-portal.nix
   ];
+
   programs.niri = {
     enable = true;
     package = pkgs.niri;
+    useNautilus = false;
+  };
+
+  security.polkit.enable = true;
+  systemd.user.services.polkit-kde-agent = {
+    description = "KDE PolicyKit Authentication Agent";
+    wantedBy = [ "niri.service" ];
+    after = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1";
+      Restart = "on-failure";
+      RestartSec = 1;
+      TimeoutStopSec = 10;
+    };
   };
 
   programs.yazi = {
@@ -47,10 +60,8 @@
   xdg.autostart.enable = true;
 
   home-manager.users.${username} =
-    { pkgs, ... }:
+    { ... }:
     {
-      # we configure our own config manually
-      programs.niri.config = null;
       home.file."wallpaper.png" = {
         source = ../../nix-dark.png;
         force = true;
