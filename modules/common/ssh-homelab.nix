@@ -7,6 +7,10 @@
 { tailscaleNet, ... }:
 {
   programs.ssh.extraConfig = ''
+    # Must apply to every host: ssh parses (and rejects unknown options in) non-matching
+    # blocks too, so a block-scoped IgnoreUnknown breaks e.g. `git pull` from github.com.
+    Match all
+      IgnoreUnknown UseKeychain
     Host momiji-homelab
       CanonicalizeHostname yes
       CanonicalDomains ${tailscaleNet} home.lan
@@ -15,8 +19,7 @@
       IdentityFile ~/.ssh/id_homelab
       IdentitiesOnly yes
       AddKeysToAgent yes
-      # macOS: key passphrase from the Keychain; Linux ssh doesn't know the option
-      IgnoreUnknown UseKeychain
+      # macOS: key passphrase from the Keychain; Linux/nixpkgs ssh doesn't know the option
       UseKeychain yes
   '';
 }
