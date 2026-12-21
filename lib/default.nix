@@ -28,6 +28,7 @@ let
       jq
       lsof
       curl
+      rclone
       jujutsu
       git
       git-lfs
