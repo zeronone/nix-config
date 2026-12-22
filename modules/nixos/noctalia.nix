@@ -22,6 +22,11 @@ let
         exit 0
       fi
 
+      if [[ "$dir" == "first" ]]; then
+        busctl --user call org.fcitx.Fcitx5 /controller org.fcitx.Fcitx.Controller1 SetCurrentIM s "''${ims[0]}"
+        exit 0
+      fi
+
       idx=-1
       for i in "''${!ims[@]}"; do
         if [[ "''${ims[$i]}" == "$current" ]]; then

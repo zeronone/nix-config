@@ -366,6 +366,7 @@ binds {
     // --- INPUT METHOD ---
     Ctrl+Alt+Space hotkey-overlay-title="Next Input Method" { spawn "fcitx5-cycle" "next"; }
     Ctrl+Alt+Shift+Space hotkey-overlay-title="Previous Input Method" { spawn "fcitx5-cycle" "prev"; }
+    Ctrl+Alt+E hotkey-overlay-title="Switch to English" { spawn "fcitx5-cycle" "first"; }
 
     // --- MEDIA & HARDWARE ---
     XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }

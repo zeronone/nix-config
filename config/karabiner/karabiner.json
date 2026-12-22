@@ -43,6 +43,28 @@
                         ]
                     },
                     {
+                        "description": "Ctrl+Option+E to switch input source to English",
+                        "manipulators": [
+                            {
+                                "from": {
+                                    "key_code": "e",
+                                    "modifiers": {
+                                        "mandatory": ["control", "option"],
+                                        "optional": ["caps_lock"]
+                                    }
+                                },
+                                "to": [
+                                    {
+                                        "select_input_source": {
+                                            "language": "^en$"
+                                        }
+                                    }
+                                ],
+                                "type": "basic"
+                            }
+                        ]
+                    },
+                    {
                         "description": "Remap Microsoft Ergonomic Office key to Option (Alt) safely by hardware ID",
                         "manipulators": [
                             {
