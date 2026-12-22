@@ -134,8 +134,11 @@ in
       autoshare = false;
       autoupdate = true;
     };
-    tui = {
-      theme = "system";
+    cli = {
+      theme = {
+        name = "system";
+        mode = "system";
+      };
     };
   };
   xdg.configFile."opencode/opencode.json" = {

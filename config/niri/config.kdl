@@ -231,12 +231,6 @@ window-rule {
 }
 
 window-rule {
-    match app-id="flameshot"
-    open-floating true
-    open-fullscreen true
-}
-
-window-rule {
     match app-id=r#"^org\.kde\.dolphin$"#
     match title="Save Screenshot"
     open-floating true
@@ -383,8 +377,10 @@ binds {
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
 
     // --- SCREENSHOTS ---
-    Super+Shift+4 { spawn-sh "flameshot gui"; }
-    Ctrl+Shift+4 { spawn-sh "flameshot gui"; }
+    Super+Shift+4 { screenshot; }
+    Ctrl+Shift+4 { screenshot; }
+    Super+Shift+3 { screenshot-screen; }
+    Ctrl+Shift+3 { screenshot-screen; }
 
     // --- SYSTEM CONTROL ---
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
