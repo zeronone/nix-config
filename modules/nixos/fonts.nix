@@ -9,12 +9,14 @@
 
     # emoji
     noto-fonts-color-emoji
-    # JP fonts
+    # JP & KR fonts (noto-fonts-cjk includes JP, KR, SC, TC)
     noto-fonts-cjk-sans
     noto-fonts-cjk-serif
     plemoljp-nf
     ipafont
     kochi-substitute
+    # Persian / Dari fonts
+    vazirmatn
   ];
 
   i18n.defaultLocale = "en_US.UTF-8";

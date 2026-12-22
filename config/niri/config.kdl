@@ -363,6 +363,10 @@ binds {
     Mod+Shift+Space { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+Alt+L { spawn-sh "noctalia msg session lock"; }
 
+    // --- INPUT METHOD ---
+    Ctrl+Alt+Space hotkey-overlay-title="Next Input Method" { spawn "fcitx5-cycle" "next"; }
+    Ctrl+Alt+Shift+Space hotkey-overlay-title="Previous Input Method" { spawn "fcitx5-cycle" "prev"; }
+
     // --- MEDIA & HARDWARE ---
     XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
     XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }

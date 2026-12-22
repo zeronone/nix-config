@@ -9,11 +9,6 @@
     wev
   ];
 
-  # mozc keymap needs to be customized for the following to work
-  # 1. Select MS-IME
-  # 2. Sort by key and delete all existing keybindings for muhenkan
-  # 3. Add entries for muhenkan -> Deactive IME for each mode
-  #    Precomposition, composition, conversion
   services.kanata = {
     enable = true;
     # Use latest version
@@ -21,7 +16,6 @@
 
     keyboards.default = {
       extraDefCfg = "process-unmapped-keys yes";
-      # I would like to map <CapsLock + SHIFT> -> SUPER
       config = ''
         ;; fn not supported
         (defsrc
@@ -42,18 +36,6 @@
         )
 
         (defalias
-          ;; Define lmet's standalone behavior: 
-          ;; Hold = lctl, Tap = muhenkan
-          lmet_alone (tap-hold-press $tt $ht muhenkan lctl)
-          ;; The alias for the chorded result
-          combined_super lmet
-
-          ;;    --------------------------------------------------------------
-          ;;    Right Cmd (Tap)  -> kana (switch to composition mode)
-          ;;    Right Cmd (Hold) -> rctl
-          ;;    --------------------------------------------------------------
-          cmd_r (tap-hold-press $tt $ht kana rctl)
-
           ;; Tab Logic:
           ;;    Tap  = Tab
           ;;    Hold = Super (lmet) for window management
@@ -71,7 +53,7 @@
 
           ;; 2. The Fallbacks: What happens if only ONE is pressed
           (lalt) lalt
-          (lmet) @lmet_alone
+          (lmet) lctl
         )
 
         ;; ---------------------------------------------------------------------------
@@ -81,16 +63,16 @@
         (deflayermap (base-layer)
           ;; Caps Lock -> Left Control
           caps lctl
-          ;; ret -> ret/super alias
+          ;; ret -> ret/ctrl alias
           ret @ret_super
 
-          ;; 2. Tab -> Tab/Super alias
+          ;; Tab -> Tab/Super alias
           tab  @tab_super
 
-          ;; 3. Command Keys -> IME/Ctrl aliases
+          ;; Command Keys -> Ctrl (with lalt+lmet chord -> Super)
           lalt (chord my-chords lalt)
           lmet (chord my-chords lmet)
-          rmet @cmd_r
+          rmet rctl
         )
       '';
     };
