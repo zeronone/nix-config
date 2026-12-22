@@ -18,6 +18,10 @@
     Host asahi-nixos
       CanonicalizeHostname yes
       CanonicalDomains ${tailscaleNet} local
+    # mDNS also announces a public IPv6 address, but its firewall only allows SSH from the IPv4
+    # LAN: without this, ssh hangs on IPv6 before falling back.
+    Host asahi-nixos asahi-nixos.*
+      AddressFamily inet
     Host momiji-homelab momiji-homelab.* asahi-nixos asahi-nixos.*
       User arif
       IdentityFile ~/.ssh/id_homelab
