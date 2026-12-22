@@ -3,6 +3,7 @@
 #   - on the tailnet: momiji-homelab.<tailnet> (MagicDNS) -> Tailscale SSH, no key needed
 #   - otherwise: momiji-homelab.home.lan (router DNS) -> LAN sshd, key only; the machine's
 #     ~/.ssh/id_homelab must be in the LAN-only list in machines/nixos/momiji-homelab/system.nix
+# `ssh asahi-nixos` works the same way, with asahi-nixos.local (mDNS, DHCP address) as the LAN name.
 # System-wide ssh_config, so user ~/.ssh/config files (Ansible-managed on the work Mac) stay untouched.
 { tailscaleNet, ... }:
 {
@@ -14,7 +15,10 @@
     Host momiji-homelab
       CanonicalizeHostname yes
       CanonicalDomains ${tailscaleNet} home.lan
-    Host momiji-homelab momiji-homelab.*
+    Host asahi-nixos
+      CanonicalizeHostname yes
+      CanonicalDomains ${tailscaleNet} local
+    Host momiji-homelab momiji-homelab.* asahi-nixos asahi-nixos.*
       User arif
       IdentityFile ~/.ssh/id_homelab
       IdentitiesOnly yes

@@ -8,6 +8,7 @@
   pkgs,
   flake-inputs,
   myNixModules,
+  username,
   ...
 }:
 {
@@ -30,6 +31,7 @@
     myNixModules.desktop
     myNixModules.tailscale
     myNixModules.ssh
+    myNixModules.mdns
     myNixModules.fhs
     myNixModules.ac-no-sleep
   ];
@@ -162,6 +164,21 @@
   boot.initrd.compressorArgs = [
     "-19"
     "-T0"
+  ];
+
+  # SSH from the home LAN as asahi-nixos.local (DHCP address, name via mDNS). Unlike the NAS's
+  # ssh-lan module, only the home subnet is let in, since this laptop also joins other networks.
+  networking.firewall.extraInputRules = ''
+    iifname != "tailscale0" ip saddr 192.168.100.0/24 tcp dport 22 accept
+  '';
+  services.openssh.settings = {
+    PasswordAuthentication = false;
+    KbdInteractiveAuthentication = false;
+    PermitRootLogin = "no";
+  };
+  users.users.${username}.openssh.authorizedKeys.keys = [
+    # Work Mac (~/.ssh/id_homelab)
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGm9EQ3WlBQ3nterYlu0OlJNDepguJndQh9AxpLIiNP+ arezai@ITSO-WX6092"
   ];
 
   # Set your time zone.
